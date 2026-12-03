@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [
+{"q": "To create a computer program is to", "o": ["play one.", "buy one.", "understand one.", "make one."], "a": 3},
+{"q": "Which of the following is a trio?", "o": ["a group of two people", "a group of three people", "a group of four people", "a group of five people"], "a": 1},
+{"q": "When a couple becomes engaged, the two people agree to", "o": ["buy a house.", "get married.", "act in a play.", "take a vacation."], "a": 1},
+{"q": "To forsake a friend is to", "o": ["make a new friend.", "give your friend a birthday gift.", "turn your back on your friend.", "send your friend a letter."], "a": 2},
+{"q": "Essentials are items that someone", "o": ["has lost.", "cannot do without.", "can give as gifts.", "has discovered for the first time."], "a": 1},
+{"q": "A river's source is", "o": ["the place where it starts.", "the place where it joins another river.", "its width.", "its length."], "a": 0},
+{"q": "The kaleidoscope engaged the toddler for an entire hour. Which of the following is probably true?", "o": ["The kaleidoscope bored the toddler.", "The kaleidoscope kept the toddler busy.", "The kaleidoscope scared the toddler.", "The kaleidoscope surprised the toddler."], "a": 1},
+{"q": "The new puppy entranced Tomás. The puppy made Tomás feel", "o": ["jealous.", "irritated.", "nervous.", "delighted."], "a": 3},
+{"q": "Elimination is the process of", "o": ["getting started.", "getting ready.", "getting rid of something.", "getting organized."], "a": 2},
+{"q": "To recognize someone's good work is to", "o": ["take credit for that person's work.", "accept and approve of that person's work.", "help that person with their work.", "tell that person to work harder."], "a": 1},
+{"q": "To tour Nepal is to", "o": ["read about Nepal.", "travel to the different places in Nepal.", "write to someone who lives in Nepal.", "study the culture of Nepal."], "a": 1},
+{"q": "A sentimental movie is most likely to be", "o": ["a horror movie", "an action movie", "a true story", "a love story"], "a": 3},
+{"q": "A creative person is someone with", "o": ["strong muscles.", "wealth and power.", "new and original ideas.", "many friends and family members."], "a": 2},
+{"q": "People hold auditions to choose", "o": ["actors for new plays.", "new homes.", "new pets.", "lawyers for court cases."], "a": 0},
+{"q": "I recognized Aimee right away. I", "o": ["called Aimee immediately.", "remembered Aimee as soon as I saw her.", "made friends with Aimee very quickly.", "paid Aimee the money I owed her."], "a": 1},
+{"q": "Mr. Cohen recognized that he was defeated and gracefully stepped out of the race. What does recognized mean in this sentence?", "o": ["accepted", "denied", "was angry", "was relieved"], "a": 0},
+{"q": "Some say that J. K. Rowling is the world's foremost children's author. In this sentence, foremost means", "o": ["oldest.", "most important.", "youngest.", "funniest."], "a": 1},
+{"q": "This product contains eight essential vitamins and minerals. In this sentence, essential means", "o": ["common.", "unusual.", "necessary.", "delicious."], "a": 2},
+{"q": "What is a traditional story?", "o": ["a story in a magazine", "a story that is handed down from age to age", "a story that has a happy ending", "a story that expresses feelings of love or pity"], "a": 1},
+{"q": "The creation of a comic strip is", "o": ["the author of the comic strip.", "the newspaper that prints the comic strip.", "when the comic strip came into being.", "when the comic strip stopped being printed."], "a": 2},
+{"q": "Which is an elevation?", "o": ["five thousand feet above sea level", "five thousand pounds", "five thousand years", "five thousand dollars"], "a": 0},
+{"q": "Who or what auditions for an orchestra?", "o": ["a musical instrument", "a musician", "an audience", "a concert"], "a": 1},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. tour", "o": ["errand", "journey", "accident", "tower"], "a": 1},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. tradition", "o": ["suggestion", "command", "request", "custom"], "a": 3},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. elevated", "o": ["widened", "raised", "rotated", "square"], "a": 1},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. eliminated", "o": ["polished", "transformed", "improved", "removed"], "a": 3},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. engage", "o": ["meet", "organize", "hire", "request"], "a": 2},
+{"q": "For items 23-28, find the word that means about the SAME as the bold word. entrancing", "o": ["confusing", "delightful", "surprising", "calming"], "a": 1}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
