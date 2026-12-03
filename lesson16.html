@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [
+{"q": "When a tree blossoms, it", "o": ["dies.", "forms buds.", "loses its leaves.", "blooms."], "a": 3},
+{"q": "I'm apt to forget people's names. What does apt mean in this sentence?", "o": ["likely", "not likely", "embarrassed", "skilled"], "a": 0},
+{"q": "How would you probably feel about a detestable idea?", "o": ["You would not care about it.", "You would be surprised by it.", "You would strongly dislike it.", "You would love it."], "a": 2},
+{"q": "Which of the following grows in an orchard?", "o": ["corn", "rice", "pears", "horses"], "a": 2},
+{"q": "I'm familiar with this joke. This means that I", "o": ["am excited about hearing it.", "already know it.", "plan to tell it soon.", "do not think it's funny."], "a": 1},
+{"q": "To practice good eating habits is to", "o": ["have good eating habits.", "have bad eating habits.", "eat too much.", "eat too little."], "a": 0},
+{"q": "To practice medicine is to", "o": ["work in the medical field.", "take medicine for an illness.", "learn about medicine in school.", "buy medicine in a drugstore."], "a": 0},
+{"q": "To prune a tree is to", "o": ["water it.", "plant it.", "cut it down for firewood.", "cut off some of its branches."], "a": 3},
+{"q": "What is a prune?", "o": ["a raisin", "a fig", "a dried plum", "a dried apple"], "a": 2},
+{"q": "It is my uncle's practice to bike to work every day. In this sentence, practice means", "o": ["chore.", "usual way of doing something.", "harsh punishment.", "profession."], "a": 1},
+{"q": "The practice of law is harder than it seems on television. What does practice mean in this sentence?", "o": ["profession", "crime", "rules", "actors"], "a": 0},
+{"q": "Petra's mind began to wander from her math problems. What happened?", "o": ["Petra walked out of her math class.", "Petra began to concentrate on math.", "Petra was not concentrating on math anymore.", "Petra thought about traveling."], "a": 2},
+{"q": "Rodney blossomed into a world-class chef. This means that he", "o": ["bumped into a world-class chef.", "knew a world-class chef.", "developed into a world-class chef.", "wasn't quite old enough to be a world-class chef."], "a": 2},
+{"q": "Which of these is the OPPOSITE of wandering?", "o": ["practicing every day", "settling down in one place", "behaving well", "receiving a high score"], "a": 1},
+{"q": "Jeremy has to be home by dusk. About what time should he go home?", "o": ["9 a.m.", "12 p.m.", "6 p.m.", "11 p.m."], "a": 2},
+{"q": "What does \"practice\" makes perfect mean?", "o": ["If you do something over and over, you will become good at it.", "If you like doing something, you will want to practice.", "If you cannot do something perfectly, you should not do it at all.", "Nobody is perfect."], "a": 0},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. blossom", "o": ["grass", "tree", "flower", "honeybee"], "a": 2},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. bough", "o": ["leaf", "twig", "trunk", "branch"], "a": 3},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. contentment", "o": ["satisfaction", "laziness", "boredom", "curiosity"], "a": 0},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. threadbare", "o": ["smooth", "shabby", "colorful", "filthy"], "a": 1},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. detest", "o": ["hate", "destroy", "fear", "flee"], "a": 0},
+{"q": "For items 17-22, find the word that means about the SAME as the bold word. stout", "o": ["wooden", "strong", "stone", "short"], "a": 1},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. content", "o": ["crafty", "warlike", "curious", "dissatisfied"], "a": 3},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. obtain", "o": ["begin", "lose", "receive", "help"], "a": 1},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. extinguish", "o": ["freeze", "finish", "cook", "light"], "a": 3},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. stout", "o": ["pretty", "lively", "skinny", "smooth"], "a": 2},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. apt", "o": ["unusual", "unsuitable", "exact", "boring"], "a": 1},
+{"q": "For items 23-28, find the word that means the OPPOSITE of the bold word. familiar", "o": ["strange", "rough", "icy", "comfortable"], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
