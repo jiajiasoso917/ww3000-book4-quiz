@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 26 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [
+{"q": "The director instructed us to stand five abreast on stage. She instructed us to stand", "o": ["in height order.", "side-by-side.", "in a circle.", "clustered together."], "a": 1},
+{"q": "To stay abreast of current events means to", "o": ["avoid watching the news.", "comment on current events.", "keep up-to-date on current events.", "be featured in the news."], "a": 2},
+{"q": "A capital crime is", "o": ["punishable by death.", "one with no victims.", "done by accident.", "punishable by community service."], "a": 0},
+{"q": "To ensure someone's safety is to", "o": ["be certain that person is safe.", "discuss that person's safety.", "worry about that person's safety.", "warn that person about danger."], "a": 0},
+{"q": "A feud is a", "o": ["long journey.", "long period of bad weather.", "long, close friendship.", "long, bitter quarrel."], "a": 3},
+{"q": "To frequent the mall is to", "o": ["go there again and again.", "drive there.", "work there.", "go there occasionally."], "a": 0},
+{"q": "A frontier is the line between", "o": ["two halves of a circle.", "two countries.", "neighbors' homes.", "two halves of a football field."], "a": 1},
+{"q": "Ms. Patel was very impressed with Simon's breadth of knowledge. What does breadth mean in this sentence?", "o": ["magazine articles", "attitude toward", "wide range", "love"], "a": 2},
+{"q": "Tamara threatened that she would take away her sister's radio if she did not turn it down. In this sentence, what does threatened mean?", "o": ["screamed", "warned", "told her parents", "lied"], "a": 1},
+{"q": "A peasant", "o": ["is a king or queen.", "is a prince or princess.", "makes a living from working the soil.", "makes a living from raising cattle."], "a": 2},
+{"q": "Which of the following is a frontier?", "o": ["the southern part of a country", "the capital city of a country", "the population of a large country", "the outer limits of a settled country"], "a": 3},
+{"q": "Which describes the frontiers of science?", "o": ["the outer limits of scientific knowledge", "brilliant scientists", "chemistry, biology, and physics", "scientific formulas"], "a": 0},
+{"q": "Which describes threatening weather?", "o": ["cool and clear", "sunny and warm", "dark and cloudy", "gently drizzling"], "a": 2},
+{"q": "Which is a threat?", "o": ["\"Please don't walk across my lawn.\"", "\"If you walk across my lawn, I will tell your mom.\"", "\"Please be careful as you walk across the street.\"", "\"You must follow all safety rules.\""], "a": 1},
+{"q": "Which of the following is a frequency?", "o": ["two years until middle school", "eleven years old", "three times per week", "eighty pounds"], "a": 2},
+{"q": "Which is a capital?", "o": ["Mt. Everest", "Asia", "Paris, France", "the Pacific Ocean"], "a": 2},
+{"q": "Who is most likely to need capital?", "o": ["a child in preschool", "a student who is graduating from elementary school", "a family pet", "a businessperson who is opening a new store"], "a": 3},
+{"q": "Which is most likely to be a barrier to a friendship?", "o": ["having an argument", "having the same hobbies", "being neighbors", "being in the same class"], "a": 0},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. breadth", "o": ["length", "width", "height", "depth"], "a": 1},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. external", "o": ["attractive", "strong", "protective", "outside"], "a": 3},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. feuding", "o": ["discussing", "organizing", "quarreling", "mentioning"], "a": 2},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. fortress", "o": ["mansion", "fort", "skyscraper", "mountain"], "a": 1},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. utilized", "o": ["wasted", "requested", "used", "inquired"], "a": 2},
+{"q": "For items 24-26, find the word that means the OPPOSITE of the bold word. frequent", "o": ["rare", "fragrant", "exquisite", "strange"], "a": 0},
+{"q": "For items 24-26, find the word that means the OPPOSITE of the bold word. petty", "o": ["complicated", "important", "irritating", "finicky"], "a": 1},
+{"q": "For items 24-26, find the word that means the OPPOSITE of the bold word. vast", "o": ["cute", "friendly", "silky", "small"], "a": 3}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
