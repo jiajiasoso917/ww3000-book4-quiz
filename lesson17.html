@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [
+{"q": "To address a group of people is to", "o": ["speak to them.", "listen to them.", "lead them.", "send them a letter."], "a": 0},
+{"q": "The student council president says that she will address all of our concerns. What does she mean?", "o": ["She will agree with our concerns.", "She will apply herself to our concerns.", "She will not worry about our concerns.", "She will ignore our concerns."], "a": 1},
+{"q": "There was excellent French and Italian fare at the international club's party. What does fare mean in this sentence?", "o": ["music", "decorations", "dancing", "food"], "a": 3},
+{"q": "A hearty meal is", "o": ["small but delicious.", "unhealthy.", "expensive.", "large and satisfying."], "a": 3},
+{"q": "Which of the following could be the train fare from New York to Washington, D.C.?", "o": ["250 miles", "five hours", "fifty dollars", "seven cars"], "a": 2},
+{"q": "Our science teacher escorted us through the museum. What does escorted mean in this sentence?", "o": ["left us alone", "organized", "guided", "reminded us to be quiet"], "a": 2},
+{"q": "Mr. Abrams concluded that this movie is not worth seeing. In this sentence, concluded means", "o": ["told people.", "felt sorry.", "formed an opinion.", "disagreed."], "a": 2},
+{"q": "Sarah's parents approve of her friends. Sarah's parents", "o": ["dislike her friends.", "like her friends.", "think her friends are impolite.", "think her friends are noisy."], "a": 1},
+{"q": "Derek values his grandmother's approval. He wants his grandmother to", "o": ["think well of him.", "invite him over for dinner.", "stop working so hard.", "exercise and eat healthy foods."], "a": 0},
+{"q": "Alexa came to the conclusion that peanut butter and ketchup do not go well together. In this sentence, conclusion means", "o": ["ending.", "judgment.", "complaint.", "information."], "a": 1},
+{"q": "I think your plan has merit. In this sentence, merit means", "o": ["supporters.", "complications.", "worth.", "problems."], "a": 2},
+{"q": "A jury should decide a court case based upon its merits. In this sentence, merits means", "o": ["facts.", "judgments.", "victims.", "opinions."], "a": 0},
+{"q": "Emma summoned all her strength to finish the race. In this sentence, summoned means", "o": ["gathered up.", "worried about.", "did not need.", "saved."], "a": 0},
+{"q": "A village council of elders is a group of", "o": ["children who receive care and education from their neighbors.", "people whom others respect for their age and experience.", "young people who help their neighbors with chores.", "adults who meet to play sports and games."], "a": 1},
+{"q": "Which is an address?", "o": ["(415) 555-1212", "1000 San Pablo Avenue", "ten years old", "Warner Elementary School"], "a": 1},
+{"q": "The teacher asked, \"How did you fare on the test?\" What did she mean?", "o": ["How did you do on the test?", "Did you study for the test?", "Are you finished with your test?", "Did you write your name on your test?"], "a": 0},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. address", "o": ["request", "word", "speech", "warning"], "a": 2},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. elder", "o": ["younger", "richer", "older", "poorer"], "a": 2},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. escort", "o": ["servant", "guide", "relative", "teammate"], "a": 1},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. hearty", "o": ["friendly", "boring", "fascinating", "sorrowful"], "a": 0},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. merited", "o": ["obtained", "deserved", "used", "provided"], "a": 1},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. concluded", "o": ["led", "continued", "ended", "organized"], "a": 2},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. waft", "o": ["drift", "paddle", "race", "scurry"], "a": 0},
+{"q": "For items 17-24, find the word that means about the SAME as the bold word. forlorn", "o": ["furious", "lonely", "joyful", "irritable"], "a": 1},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. conclusion", "o": ["beginning", "dusk", "midpoint", "ending"], "a": 0},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. elder", "o": ["youngster", "grandparent", "brother", "sister"], "a": 0},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. inhaling", "o": ["gasping", "raining", "blowing", "crying"], "a": 2},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. stingy", "o": ["comfortable", "generous", "greedy", "contented"], "a": 1},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. summon", "o": ["request", "command", "assign", "dismiss"], "a": 3},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. hearty", "o": ["smooth", "weak", "short", "young"], "a": 1},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. valiant", "o": ["grouchy", "forlorn", "mournful", "cowardly"], "a": 3},
+{"q": "For items 25-32, find the word that means the OPPOSITE of the bold word. deprive", "o": ["wander", "greet", "give", "excuse"], "a": 2}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
