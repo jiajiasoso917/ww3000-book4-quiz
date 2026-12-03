@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 5 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD = "m2teacher"; // teacher page password, change this
+
+const QUESTIONS = [
+{q:"To mock someone is to",o:["argue with that person.", "make fun of that person.", "follow that person.", "lead that person."],a:1},
+{q:"The OPPOSITE of contempt is",o:["curiosity.", "happiness.", "surprise.", "admiration."],a:3},
+{q:"To persist is to",o:["bother someone.", "keep on trying.", "sweat.", "act finicky."],a:1},
+{q:"To entertain a child is to",o:["keep him or her amused.", "teach him or her to read.", "carry him or her.", "talk to him or her."],a:0},
+{q:"Ty is entertaining the idea of running for class president. What is Ty doing?",o:["He has decided not to run for president.", "He is thinking about running for president.", "He thinks his friend should run for president.", "He does not want to have a class president."],a:1},
+{q:"To entertain friends is to",o:["have them as guests.", "make new friends.", "keep in touch with them.", "get to know them."],a:0},
+{q:"What is a glimpse?",o:["a quick nap", "a short trip", "a small snack", "a quick look"],a:3},
+{q:"To attempt is to",o:["fail.", "try.", "win.", "argue."],a:1},
+{q:"The baby made an attempt to stand up. An attempt is",o:["an effort.", "a request.", "a movement.", "a success."],a:0},
+{q:"To achieve a goal is to",o:["set a goal.", "reach a goal.", "try to reach a goal.", "cheer when a soccer player scores."],a:1},
+{q:"To glimpse at a book is to",o:["write a book.", "read a book.", "take a quick look at a book.", "borrow a book from the library."],a:2},
+{q:"Someone with persistence does not",o:["make unkind comments.", "behave politely.", "give up easily.", "use teamwork."],a:2},
+{q:"I hope this cool weather persists. In this sentence, persists means",o:["stops after a while.", "becomes warmer.", "stops right away.", "goes on and on."],a:3},
+{q:"\"Wow!\" said Ronnie in mock surprise. In this sentence, mock means",o:["shocked.", "pretend.", "great.", "mild."],a:1},
+{q:"A sensitive person is",o:["a talented artist.", "in poor health.", "quick to feel an emotion.", "skilled at math."],a:2},
+{q:"To recall a song is to",o:["listen to it on the radio.", "sing it.", "like it very much.", "remember it."],a:3},
+{q:"A factory reject is a product that is",o:["popular.", "cheap.", "attractive.", "unacceptable."],a:3},
+{q:"To revise an encyclopedia is to",o:["find information in it.", "read it for pleasure.", "bring it up to date.", "place it on a bookshelf."],a:2},
+{q:"Which of these might someone revise?",o:["a story", "an apple", "a baby", "a tree"],a:0},
+{q:"Why might a food manufacturing company recall one of its products?",o:["because the product is delicious", "because the product is popular", "because the product is useful", "because the product is unsafe"],a:3},
+{q:"Which might be described as quaint?",o:["a skyscraper built in 2002", "clothing from the 1920s", "a grizzly bear", "a lake surrounded by trees"],a:1},
+{q:"Which means about the same as persuade?",o:["apologize", "convince", "explain", "comfort"],a:1},
+{q:"Which of these is meant to be persuasive?",o:["facts about wild animals", "a story with talking animal characters", "a TV commercial for a toy store", "a sign that gives the speed limit"],a:2},
+{q:"Which is one phase of a frog's life?",o:["breathing through its skin", "the tadpole stage", "taking long leaps", "eating flies"],a:1},
+{q:"Which of these describes an achievement?",o:["graduating from middle school", "a high school building", "a middle school teacher", "an elementary school student"],a:0},
+{q:"Which is a persistent collector most likely to do?",o:["steal someone else's baseball cards", "give baseball cards to others as gifts", "keep collecting baseball cards", "lose interest in collecting baseball cards"],a:2},
+{q:"Which of these might be sensitive to sunlight?",o:["a rock", "a person's skin", "a stone building", "a sidewalk"],a:1},
+{q:"Which means about the same as abrupt?",o:["rude", "sudden", "odd", "unkind"],a:1},
+{q:"Which means the OPPOSITE of reject?",o:["accept", "cheer up", "lighten", "question"],a:0},
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    item.opts.forEach((opt,oi)=>{
+      const lab=document.createElement('label');
+      lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function submitQuiz(){
+  let correct=0; const review=[];
+  order.forEach((item,n)=>{
+    const sel=document.querySelector('input[name="q'+n+'"]:checked');
+    const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+    const isRight = chosen && chosen.oi===item.q.a;
+    if(isRight) correct++;
+    review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+  });
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson:'L5', score:correct, total:QUESTIONS.length, correct, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  review.forEach(r=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+r.correctOpt+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+  saveScore(lastResult);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 5: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
