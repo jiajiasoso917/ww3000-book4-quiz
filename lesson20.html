@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [
+{"q": "When a police officer makes an arrest, she", "o": ["learns how to drive a patrol car.", "seizes someone who has broken a law.", "helps a driver who has had an accident.", "directs traffic."], "a": 1},
+{"q": "Someone who is capable of becoming an artist", "o": ["is too lazy to become an artist.", "is ready and able to become an artist.", "does not want to become an artist.", "is already an artist."], "a": 1},
+{"q": "\"Congratulations!\" means", "o": ["\"Hello!\"", "\"Sweet dreams!\"", "\"Please stop!\"", "\"I'm happy for you!\""], "a": 3},
+{"q": "To dispute a fact is to", "o": ["believe it is true.", "find it on the Internet.", "question it.", "find it fascinating."], "a": 2},
+{"q": "A helm is a wheel that steers", "o": ["a boat.", "a car.", "a bicycle.", "a train."], "a": 0},
+{"q": "Someone who suffers humiliation feels", "o": ["contented.", "bored and gloomy.", "very embarrassed.", "exhausted."], "a": 2},
+{"q": "A newspaper insert is", "o": ["a regular article.", "a newspaper delivery person.", "an extra piece placed inside a newspaper.", "a building where a newspaper has its headquarters."], "a": 2},
+{"q": "An outrage is anything that causes", "o": ["curiosity.", "resentment.", "confusion.", "contentment."], "a": 1},
+{"q": "A flashlight beam pierced the darkness. It", "o": ["broke through the darkness.", "was not visible.", "pointed toward the ceiling.", "moved in a big circle."], "a": 0},
+{"q": "Someone with a quiver in his voice probably feels", "o": ["self-confident.", "peaceful and calm.", "nervous or fearful.", "quiet and contented."], "a": 2},
+{"q": "What does a quiver hold?", "o": ["money.", "letters.", "arrows.", "eating utensils."], "a": 2},
+{"q": "To release information is to", "o": ["read about it.", "write about it.", "learn about it.", "disclose it."], "a": 3},
+{"q": "The innocent woman received a release from prison. A release is", "o": ["a letter.", "a visitor.", "an arrest.", "a setting free."], "a": 3},
+{"q": "The principal released information about the new cafeteria menu. The principal", "o": ["kept the information a secret.", "made the information known.", "did not have any information.", "discovered new information."], "a": 1},
+{"q": "To act sullen is to", "o": ["be silent because you are angry.", "be silent because you are shocked.", "be silent because you have lost your voice.", "be silent because you are tired."], "a": 0},
+{"q": "How would you pierce a marshmallow?", "o": ["roast it over a fire", "put a stick through it", "put it on a graham cracker", "eat it"], "a": 1},
+{"q": "Which is most likely to cause outrage?", "o": ["a bus ride", "a delicious lunch", "a crime", "a school fair"], "a": 2},
+{"q": "The sign on the gumball machine says, \"Please insert fifty cents.\" What should you do?", "o": ["purchase gumballs for fifty cents", "put fifty cents into the gumball machine", "borrow fifty cents from someone", "send fifty cents to the gumball-machine company"], "a": 1},
+{"q": "Which is most likely to humiliate someone?", "o": ["greeting that person", "mocking that person", "helping that person with his or her homework", "waving goodbye to that person"], "a": 1},
+{"q": "Who is most likely to be at the helm of your school play?", "o": ["an actor", "a band member", "a set painter", "the director"], "a": 3},
+{"q": "When might you congratulate someone?", "o": ["when that person eats a sandwich for lunch", "when that person graduates", "when that person is late for school", "when that person goes to bed"], "a": 1},
+{"q": "Which is capable of traveling at eighty miles per hour?", "o": ["a tricycle", "a honeybee", "a car", "a mouse"], "a": 2},
+{"q": "Who is most likely to be arrested?", "o": ["a man walking his dog", "a suspected thief", "a grocery store shopper", "a woman making a phone call"], "a": 1},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. arrested", "o": ["explored", "improved", "stopped", "organized"], "a": 2},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. capable", "o": ["skilled", "generous", "obedient", "loving"], "a": 0},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. dispute", "o": ["discussion", "argument", "message", "conversation"], "a": 1},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. implored", "o": ["begged", "commanded", "requested", "invited"], "a": 0},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. piercing", "o": ["rhythmic", "deep", "shrill", "musical"], "a": 2},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. quivering", "o": ["scratching", "trembling", "scurrying", "hopping"], "a": 1},
+{"q": "For items 24-30, find the word that means about the SAME as the bold word. outraged", "o": ["encouraged", "irritated", "bored", "angered"], "a": 3},
+{"q": "For items 31-33, find the word that means the OPPOSITE of the bold word. despise", "o": ["group", "introduce", "examine", "respect"], "a": 3},
+{"q": "For items 31-33, find the word that means the OPPOSITE of the bold word. eventual", "o": ["convenient", "delicious", "instant", "attractive"], "a": 2},
+{"q": "For items 31-33, find the word that means the OPPOSITE of the bold word. released", "o": ["captured", "harmed", "accused", "despised"], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
