@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [
+{"q": "A chord is", "o": ["one musical note.", "a musical instrument.", "a musician in a large orchestra.", "three or more musical notes played together."], "a": 3},
+{"q": "A humble home is", "o": ["large and beautiful.", "plain and simple.", "located outside of a city.", "located in a city center."], "a": 1},
+{"q": "To be humbled by an opponent is to", "o": ["be brought to defeat.", "play a game against him or her.", "believe you are a better player than him or her.", "be injured during a game."], "a": 0},
+{"q": "The third time we asked if we could go to the party, Dad relented. Dad decided to", "o": ["send us to our rooms.", "go shopping.", "make dinner.", "let us go after all."], "a": 3},
+{"q": "Mr. Powell cannot afford a new computer. He is not able to", "o": ["pay for one.", "find one that he likes.", "understand how computers work.", "connect to the Internet."], "a": 0},
+{"q": "Stan can't afford to miss any more school days. This means that he", "o": ["doesn't want to miss any more.", "isn't able to miss any more.", "has never been absent from school.", "won't mind if he misses a few more days."], "a": 1},
+{"q": "Reading affords me great pleasure. This means that reading", "o": ["gives me great pleasure.", "takes time away from other activities.", "reminds me of happy times in the past.", "used to be fun for me, but isn't anymore."], "a": 0},
+{"q": "Our city boasts an excellent community center. This means that our city", "o": ["plans to close the community center.", "is proud of the community center that we have.", "hopes to improve our community center.", "plans to build another community center."], "a": 1},
+{"q": "Amelia stood at the fringe of the group. Where did Amelia stand?", "o": ["in the middle of the group.", "across the room from the group.", "at the edge of the group.", "facing the group."], "a": 2},
+{"q": "Albert plunged into the pool. He", "o": ["threw himself into the pool.", "ran toward the pool.", "was afraid to go in the pool.", "thought about jumping in the pool."], "a": 0},
+{"q": "Carla plunged her hands into the bread dough. She", "o": ["rolled a ball of dough in her hands.", "patted the dough with her hands.", "pushed her hands into the dough.", "flattened the dough with her hands."], "a": 2},
+{"q": "After the heat wave, the temperature plunged. What happened?", "o": ["It got even hotter.", "The temperature suddenly dropped.", "The temperature gradually dropped.", "The temperature gradually rose."], "a": 1},
+{"q": "Salvador submitted a drawing to the judges of the art contest. Salvador", "o": ["liked a drawing he saw in the contest.", "was a judge in the art contest.", "gave his drawing to the judges to look at.", "told the judges not to choose his drawing."], "a": 2},
+{"q": "June never submits to bullies. June", "o": ["never talks to bullies.", "never disagrees with bullies.", "never eats lunch with bullies.", "never gives in to bullies."], "a": 3},
+{"q": "Which is most likely to trudge along?", "o": ["a mouse escaping from a cat", "a man walking through the snow in heavy boots", "a dog running across a wood floor", "a woman walking down a hallway in high-heeled shoes"], "a": 1},
+{"q": "Which answer makes sense if a judge asks, \"How do you plead?\"", "o": ["\"Not guilty, Your Honor.\"", "\"I'm fine, thank you.\"", "\"Please may I be excused?\"", "\"My name is Kim Wynn.\""], "a": 0},
+{"q": "Which is a boast?", "o": ["\"Are you on the track team?\"", "\"We have a big meet tomorrow.\"", "\"I'm the best runner on the team!\"", "\"I wish you wouldn't brag so much!\""], "a": 2},
+{"q": "Which is most likely to be decorated with fringe?", "o": ["a chocolate cake", "a leather jacket", "a coffee mug", "a new car"], "a": 1},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. boast", "o": ["explain", "bore", "brag", "teach"], "a": 2},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. meadow", "o": ["path", "flowerbed", "backyard", "field"], "a": 3},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. obstinate", "o": ["lazy", "stubborn", "sneaky", "impolite"], "a": 1},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. plead", "o": ["beg", "command", "request", "instruct"], "a": 0},
+{"q": "For items 19-23, find the word that means about the SAME as the bold word. melancholy", "o": ["joy", "fury", "sorrow", "boredom"], "a": 2},
+{"q": "For items 24-28, find the word that means the OPPOSITE of the bold word. exceptional", "o": ["smooth", "cool", "ordinary", "pale"], "a": 2},
+{"q": "For items 24-28, find the word that means the OPPOSITE of the bold word. fortunate", "o": ["melancholy", "obstinate", "intelligent", "unlucky"], "a": 3},
+{"q": "For items 24-28, find the word that means the OPPOSITE of the bold word. humble", "o": ["unfriendly", "proud", "envious", "crafty"], "a": 1},
+{"q": "For items 24-28, find the word that means the OPPOSITE of the bold word. melancholy", "o": ["joyful", "shiny", "silky", "sad"], "a": 0},
+{"q": "For items 24-28, find the word that means the OPPOSITE of the bold word. plunge", "o": ["expand", "lengthen", "widen", "rise"], "a": 3}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
