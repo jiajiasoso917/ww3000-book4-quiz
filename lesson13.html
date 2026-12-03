@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 13 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 34 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD = "m2teacher"; // teacher page password, change this
+
+const QUESTIONS = [
+{"q": "A fanatic is someone who", "o": ["is from a large family.", "is extremely enthusiastic about his or her beliefs.", "has creative ideas.", "has his or her own business."], "a": 1},
+{"q": "To make an impact on someone is to", "o": ["make an impression on that person.", "make a deal with that person.", "make friends with that person.", "treat that person as your guest."], "a": 0},
+{"q": "Julia is a fanatic comic book collector. This means that she", "o": ["has a very small comic book collection.", "is extremely interested in collecting comic books.", "collects only valuable comic books.", "is just beginning to collect comic books."], "a": 1},
+{"q": "To isolate someone is to", "o": ["teach that person a lesson.", "celebrate with that person.", "speak angrily to that person.", "separate that person from others."], "a": 3},
+{"q": "Someone who occupies an apartment", "o": ["cleans the apartment.", "delivers mail to the apartment.", "lives in the apartment.", "owns the apartment building."], "a": 2},
+{"q": "To protest the new landfill, we planned to occupy the lawn of city hall. What does occupy mean in this sentence?", "o": ["take care of", "take over", "surround", "decorate"], "a": 1},
+{"q": "To rout your opponents is to", "o": ["fear them.", "defeat them.", "respect their athletic skills.", "play almost as well as they do."], "a": 1},
+{"q": "A tragedy is an event that causes", "o": ["great suffering.", "a car accident.", "an earthquake.", "a flood."], "a": 0},
+{"q": "To suspect someone is to", "o": ["get to know that person.", "find that person fascinating.", "worry about that person.", "think that person is guilty."], "a": 3},
+{"q": "A suspect is someone", "o": ["who works as a police officer.", "who works as a detective.", "whom others think is guilty.", "who goes to jail for committing a crime."], "a": 2},
+{"q": "What is terror?", "o": ["great fear", "mild anger", "great joy", "worry"], "a": 0},
+{"q": "That movie terrified Jonah. How did it make Jonah feel?", "o": ["bored", "confused", "extremely angry", "very scared"], "a": 3},
+{"q": "A tragedy is a play that ends", "o": ["after two acts.", "sadly.", "happily.", "suddenly."], "a": 1},
+{"q": "We occupied our time by playing dominoes. What does occupied mean in this sentence?", "o": ["we filled up time", "we wasted time", "we enjoyed ourselves", "we played all day"], "a": 0},
+{"q": "Who or what might invade a country?", "o": ["an enemy army", "that country's own army", "a group of tourists", "a river"], "a": 0},
+{"q": "Which was a tragic event?", "o": ["the first moon landing on July 20, 1969", "the sinking of the Titanic on April 15, 1912", "the Winter Olympic Games in 2002", "the beginning of a new millennium on January 1, 2000"], "a": 1},
+{"q": "When might you wish for isolation?", "o": ["when you are hungry", "when you need advice", "when you want to be by yourself", "when you feel like going to a party"], "a": 2},
+{"q": "Who is most likely to feel isolated?", "o": ["Byron, who has five brothers and sisters", "Mr. Barnes, who lives by himself", "Connie, who works in a busy restaurant", "Mrs. Diaz, who has a husband and three children"], "a": 1},
+{"q": "Which describes an invasion of privacy?", "o": ["Calvin's brother calls him on the phone.", "Calvin's brother reads his private diary.", "Calvin invites his brother to lunch.", "Calvin shares a room with his brother."], "a": 1},
+{"q": "Which phrase describes an impact?", "o": ["a book about meteors", "a meteor in outer space", "a meteor hitting Earth", "a scientist who studies meteors"], "a": 2},
+{"q": "On whom can you depend?", "o": ["Hattie, who is unreliable", "Inara, who is reliable", "Joe, who is lazy", "Karen, who is never on time"], "a": 1},
+{"q": "Which of these might appall someone?", "o": ["a cute kitten", "new clothes", "news of a car accident", "an overdue library book"], "a": 2},
+{"q": "Our plans depend on the weather. What does this mean?", "o": ["Our plans affect the weather.", "Our plans cause changes in the weather.", "Our plans are based on what the weather is.", "Our plans will definitely be ruined by the weather."], "a": 2},
+{"q": "I suspect that they have an excellent track team. What does suspect mean in this sentence?", "o": ["I seriously doubt it.", "I suppose it is true.", "I am positive.", "I do not believe it."], "a": 1},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. appalling", "o": ["exciting", "fascinating", "exhausting", "shocking"], "a": 3},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. dejected", "o": ["sleepy", "discouraged", "envious", "bored"], "a": 1},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. dependable", "o": ["reliable", "intelligent", "generous", "kind"], "a": 0},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. invade", "o": ["injure", "intrude", "slay", "steal"], "a": 1},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. occupation", "o": ["family", "home", "friends", "job"], "a": 3},
+{"q": "For items 25-30, find the word that means about the SAME as the bold word. reveal", "o": ["glimpse", "suspect", "disclose", "discover"], "a": 2},
+{"q": "For items 31-34, find the word that means the OPPOSITE of the bold word. temporary", "o": ["short", "helpful", "annual", "lasting"], "a": 3},
+{"q": "For items 31-34, find the word that means the OPPOSITE of the bold word. dreary", "o": ["calm", "cold", "young", "cheerful"], "a": 3},
+{"q": "For items 31-34, find the word that means the OPPOSITE of the bold word. reveal", "o": ["agree", "argue", "hide", "discover"], "a": 2},
+{"q": "For items 31-34, find the word that means the OPPOSITE of the bold word. rout", "o": ["argument", "disaster", "war", "victory"], "a": 3}
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    item.opts.forEach((opt,oi)=>{
+      const lab=document.createElement('label');
+      lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function submitQuiz(){
+  let correct=0; const review=[];
+  order.forEach((item,n)=>{
+    const sel=document.querySelector('input[name="q'+n+'"]:checked');
+    const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+    const isRight = chosen && chosen.oi===item.q.a;
+    if(isRight) correct++;
+    review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+  });
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson:'L13', score:correct, total:QUESTIONS.length, correct, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  review.forEach(r=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+r.correctOpt+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+  saveScore(lastResult);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 13: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
