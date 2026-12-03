@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 1 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 35 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD = "m2teacher"; // teacher page password, change this
+
+const QUESTIONS = [
+{q:"Hail is",o:["light snow.","frozen rain.","heavy rain.","light rain."],a:1},
+{q:"When you complete a job, you",o:["finish it.","agree to do it.","do it well.","fail to do it."],a:0},
+{q:"Which is a sufficient amount of food?",o:["too much food","almost enough food","enough food","food that is left over"],a:2},
+{q:"A patriot is someone who",o:["lives in a certain country.","was born in a certain country.","loves his or her country.","leaves his or her country."],a:2},
+{q:"When you hail someone, you",o:["laugh at him or her.","vote for him or her.","greet him or her.","send him or her a package."],a:2},
+{q:"A remark is a",o:["loud bang.","shout.","whisper.","comment."],a:3},
+{q:"To master an art is to",o:["teach others how to do it.","become skilled at it.","struggle to learn it.","admire artists' work."],a:1},
+{q:"To represent others is to",o:["act in their place.","fight them.","follow them.","join with them."],a:0},
+{q:"If you are at ease, how do you feel?",o:["bored","alert","sleepy","comfortable"],a:3},
+{q:"If you are dismayed, you would probably feel",o:["curious.","comfortable.","very worried.","hungry."],a:2},
+{q:"To project a movie is to",o:["show it on a screen.","plan to see it.","tell others about it.","find it online."],a:0},
+{q:"Ms. Pine recommends Mario's Restaurant. This means that she",o:["works there.","owns the restaurant.","has never been to Mario's.","says Mario's is a good place to eat."],a:3},
+{q:"Why would a school have a benefit?",o:["to raise money for the school","to give parents and teachers a chance to meet one another","to test students' reading and math skills","to hire new teachers for the school"],a:0},
+{q:"Carmina has a new project. She has",o:["a brand-new outfit.","a fancy new bicycle.","a new plan for organizing her baseball cards.","made friends with students at her new school."],a:2},
+{q:"My dog has remarkable intelligence. He is",o:["about as smart as most dogs.","unusually smart.","not very smart.","unusually stupid."],a:1},
+{q:"If someone says, \u201CPlease don't utter a word,\u201D what should you do?",o:["Do not write anything down.","Do not hesitate to say what you think.","Do not say anything at all.","Do not send any e-mail messages."],a:2},
+{q:"Dr. Boynton recommends plenty of exercise. This means that she",o:["doesn't like exercise.","exercises regularly.","suggests that her patients exercise regularly.","cautions her patients not to exercise too hard."],a:2},
+{q:"\u201CShelby looks very healthy,\u201D Dr. Boynton remarked. In this sentence, remarked means",o:["asked.","felt surprised.","said.","felt glad."],a:2},
+{q:"Spines project from the plant's stem. The spines",o:["are flat.","hang down.","are falling out.","stick out."],a:3},
+{q:"I have a complete set of Laura Ingalls Wilder's books. I have",o:["some of Wilder's books.","more than half of Wilder's books.","all of Wilder's books.","very few of Wilder's books."],a:2},
+{q:"The new park will benefit our whole community. It will",o:["clean up the community.","be useful to the community.","organize the community.","make the community more crowded."],a:1},
+{q:"How does swimming help develop strong muscles?",o:["by making muscles grow","by showing muscles off","by hiding muscles","by relaxing tense muscles"],a:0},
+{q:"The new building is complete. The work on the building is",o:["very well done.","poorly done.","finished.","planned."],a:2},
+{q:"What is a master plan?",o:["a new plan","the main plan","someone who is good at planning","a silly plan"],a:1},
+{q:"What is one benefit of reading?",o:["Some books are too difficult for fourth graders.","Many five-year-olds can read.","Some people need glasses for reading.","Reading can help you learn new words."],a:3},
+{q:"Which is a patriotic action?",o:["pledging allegiance to the flag","having fun on weekends","planting a garden","completing math problems"],a:0},
+{q:"What does the symbol \u201C$\u201D represent?",o:["capital s","dollar","senior","street"],a:1},
+{q:"How do you develop photographs?",o:["by displaying them in a photo album","by applying chemicals to photographic film","by taking pictures of interesting scenes","by choosing only the best photos for display"],a:1},
+{q:"Which of the following might dismay someone?",o:["a surprise birthday gift from a family member","news that a forest fire has started nearby","a long, slow walk down a country road","an exciting movie or television show"],a:1},
+{q:"How might someone show patriotism?",o:["by getting enough exercise","by teaching children to read","by voting in elections","by getting to school on time"],a:2},
+{q:"Jane's phone call eased her mother's mind. How did the phone call make her mother feel?",o:["less troubled","less angry","more unhappy","more excited"],a:0},
+{q:"If it is hailing outside, what should you do?",o:["go to the beach","lock the door","shut the windows","turn on the air conditioning"],a:2},
+{q:"A mosquito bit Darryl's leg, and an itchy bump developed. What does developed mean in this sentence?",o:["started to itch","appeared","became painful","turned red"],a:1},
+{q:"What is a lack of rain?",o:["a puddle","a shortage of rain","enough rain","a rain shower"],a:1},
+{q:"If Seth lacks friends, what should he do?",o:["phone his friends","send e-mail messages to his friends","try to make new friends","plan some activities to do with his friends"],a:2}
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    item.opts.forEach((opt,oi)=>{
+      const lab=document.createElement('label');
+      lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function submitQuiz(){
+  let correct=0; const review=[];
+  order.forEach((item,n)=>{
+    const sel=document.querySelector('input[name="q'+n+'"]:checked');
+    const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+    const isRight = chosen && chosen.oi===item.q.a;
+    if(isRight) correct++;
+    review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+  });
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson:'L1', score:correct, total:QUESTIONS.length, correct, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  review.forEach(r=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+r.correctOpt+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+  saveScore(lastResult);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 1: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
