@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 10 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD = "m2teacher"; // teacher page password, change this
+
+const QUESTIONS = [
+{q:"To regain your strength is to",o:["brag about it.","get it back.","lift a heavy object.","grow weaker."],a:1},
+{q:"An orphan has no",o:["place to live.","children.","brothers and sisters.","parents."],a:3},
+{q:"A person’s livelihood is",o:["that person’s favorite pastime.","how that person supports himself or herself.","that person’s family.","how that person makes friends."],a:1},
+{q:"“What ails you?” means about the same as,",o:["“What is the matter?”","“How are you?”","“Where are you going?”","“How is it going?”"],a:0},
+{q:"To banish sorrow is to",o:["feel miserable.","get rid of it completely.","cry.","feel a little sad."],a:1},
+{q:"To communicate important news is to",o:["tell it to someone.","learn about it.","think about it.","listen to a radio news program."],a:0},
+{q:"People most often deliberate about",o:["brushing their teeth.","important decisions.","pieces of junk mail.","jokes."],a:1},
+{q:"To desire new clothes is to",o:["buy some.","decide not to buy any.","want some very much.","forget to buy them."],a:2},
+{q:"The depth of a desk drawer is",o:["how handy it is.","what color it is.","how deep it is.","how heavy it is."],a:2},
+{q:"When is a dog most likely to cower?",o:["when it is sleepy","when it is hungry","when it is excited about going for a walk","when someone shouts angrily at it"],a:3},
+{q:"When is someone most likely to console a child?",o:["when the child is asleep","when the child is sad","when the child is laughing","when the child is eating"],a:1},
+{q:"Which is an example of communication?",o:["taking a walk","talking on the phone","daydreaming","cooking dinner"],a:1},
+{q:"Which of these is a misfortune?",o:["a steep cliff","a car accident","a national holiday","a long weekend"],a:1},
+{q:"Which of these is a cold symptom?",o:["cold weather","drinking lots of juice","a sore throat","medicine"],a:2},
+{q:"Find the word that means about the SAME as ailment.",o:["argument","sorrow","color","illness"],a:3},
+{q:"Find the word that means about the SAME as consolation.",o:["advice","comfort","joy","payment"],a:1},
+{q:"Find the word that means about the SAME as desire.",o:["instruction","wish","command","intention"],a:1},
+{q:"Find the word that means about the SAME as desirable.",o:["warm","soft","pleasing","shiny"],a:2},
+{q:"Find the word that means about the SAME as misfortune.",o:["trouble","misbehavior","argument","discomfort"],a:0},
+{q:"Find the word that means about the SAME as precipice.",o:["cliff","valley","ditch","hill"],a:0},
+{q:"Find the word that means about the SAME as precipitous.",o:["icy","rocky","steep","snowy"],a:2},
+{q:"Find the word that means about the SAME as slay.",o:["wound","harm","injure","kill"],a:3},
+{q:"Find the word that means the OPPOSITE of ailing.",o:["busy","pretty","funny","healthy"],a:3},
+{q:"Find the word that means the OPPOSITE of banish.",o:["invite","aid","heal","love"],a:0},
+{q:"Find the word that means the OPPOSITE of communicative.",o:["sorrowful","angry","silent","irritable"],a:2},
+{q:"Find the word that means the OPPOSITE of depths.",o:["surface","width","length","weight"],a:0},
+{q:"Find the word that means the OPPOSITE of deliberate.",o:["destructive","warlike","fearful","hasty"],a:3},
+{q:"Find the word that means the OPPOSITE of precipitous.",o:["generous","satisfying","comforting","deliberate"],a:3}
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    item.opts.forEach((opt,oi)=>{
+      const lab=document.createElement('label');
+      lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function submitQuiz(){
+  let correct=0; const review=[];
+  order.forEach((item,n)=>{
+    const sel=document.querySelector('input[name="q'+n+'"]:checked');
+    const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+    const isRight = chosen && chosen.oi===item.q.a;
+    if(isRight) correct++;
+    review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+  });
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson:'L10', score:correct, total:QUESTIONS.length, correct, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  review.forEach(r=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+r.correctOpt+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+  saveScore(lastResult);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 10: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
