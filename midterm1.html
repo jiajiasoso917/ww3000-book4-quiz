@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Midterm Test 1 (Lessons 1–10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Nadia Comaneci's Perfect Tens</h2>
+<p>It was 1976 in Montreal, Canada. Nadia Comaneci, a fourteen-year-old gymnast, was <b>representing</b> Romania at the Olympic Games. The strong, <b>graceful</b> teenager with the perky ponytail wasn't even five feet tall. She weighed only eighty-six pounds. Yet Nadia <b>achieved</b> a record matched by no other Olympian.</p>
+<p>On the first day of the gymnastics competition, Comaneci showed off her skill on the uneven <b>parallel</b> bars. She seemed to have <b>limbs</b> of steel. Her muscular yet <b>flexible</b> arms and legs let her swing around the bars as effortlessly as a bird swooping in flight. At the end of her routine, she <b>descended</b> to the floor mat in a flawless landing. Her feet were together and her arms were beautifully extended. The judges confirmed Nadia's talent by awarding her the highest score possible—a perfect ten. The audience was <b>astounded</b> and <b>applauded</b> wildly when they saw her score.</p>
+<p>But this was just the beginning. Nadia Comaneci continued to <b>astonish</b> judges, spectators, and television viewers around the globe. She earned six more perfect scores. She was awarded three Olympic gold medals: in the uneven bars, the balance beam, and the all-around competition.</p>
+<p>Of course, Nadia Comaneci did not become such a spectacular athlete without practice. It took her many years to <b>prepare</b> for the Olympic Games. When she was only six years old, the famous gymnastics coach Bela Karolyi spied her playing on a playground in Onesti, Romania. Apparently Nadia's talent was clear even then. Karolyi asked her family's permission to take the little girl to his classes. Soon he began training her for competition. Besides grace, strength, and flexibility, little Nadia had a strong <b>desire</b> to compete and win. At the Montreal Olympics, her many years of hard work finally paid off.</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>Nadia Comaneci, a fourteen-year-old gymnast, was <b>representing</b> Romania at the Olympic Games.</i> This sentence means that Nadia was", "o": ["running for office in the Romanian government.", "an athlete on the Romanian Olympic team.", "a coach for the Romanian Olympic team.", "fighting the Romanian government."], "a": 1},
+{"q": "In this passage, <b>graceful</b> means", "o": ["polite.", "generous.", "having beautiful movements.", "having a strong competitive spirit."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Yet Nadia <b>achieved</b> a record matched by no other Olympian.</i> In this sentence, <b>achieved</b> means", "o": ["reached.", "barely missed.", "hoped for.", "wrote down."], "a": 0},
+{"q": "Read this sentence from the passage. <i>On the first day of the gymnastics competition, Comaneci showed off her skill on the uneven <b>parallel</b> bars.</i> What does <b>parallel</b> mean?", "o": ["uneven", "crossed", "lying in opposite directions and the same distance apart", "lying in the same direction and the same distance apart"], "a": 3},
+{"q": "Read this sentence from the passage. <i>She seemed to have <b>limbs</b> of steel.</i> What does this sentence mean?", "o": ["Nadia's hands were very strong.", "Nadia's arms and legs were very strong.", "Nadia's garden had trees with strong, thick branches.", "Nadia's desire to win was very strong."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Her muscular yet <b>flexible</b> arms and legs let her swing around the bars as effortlessly as a bird swooping in flight.</i> In this sentence, <b>flexible</b> means", "o": ["able to lift heavy weights.", "able to bend easily.", "able to fly like a bird.", "able to adjust to new situations."], "a": 1},
+{"q": "What does <b>descended</b> mean in this passage?", "o": ["ran", "flew", "moved down", "moved sideways"], "a": 2},
+{"q": "The passage says the audience was <b>astounded</b>. This means the audience", "o": ["was amazed by her talent.", "did not think she had talent.", "thought her landing was strong.", "wanted her to repeat her routine."], "a": 0},
+{"q": "The passage says the audience <b>applauded</b>. This means", "o": ["the audience laughed.", "the audience clapped their hands.", "the audience protested.", "the audience watched very carefully."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Nadia Comaneci continued to <b>astonish</b> judges, spectators, and television viewers around the globe.</i> Which word means about the same as <b>astonish</b>?", "o": ["charm", "persuade", "amaze", "fool"], "a": 2},
+{"q": "Read these sentences from the passage. <i>Of course, Nadia Comaneci did not become such a spectacular athlete without practice. It took her many years to <b>prepare</b> for the Olympic Games.</i> Which means about the same as <b>prepare</b>?", "o": ["try out", "fight", "compete", "get ready"], "a": 3},
+{"q": "In this passage, <b>desire</b> means about the same as", "o": ["ability.", "wish.", "reason.", "curiosity."], "a": 1}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

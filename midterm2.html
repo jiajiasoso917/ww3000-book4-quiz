@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Midterm Test 2 (Lessons 1–10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Midterm Test 2 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Prairie Dogs</h2>
+<p>Prairie dogs are not really dogs. They are short-tailed squirrels that live in underground <b>burrows</b>. Their habitat is the North American prairie. Prairie dogs got their name from the way they <b>communicate</b> with one another in barks and yips. The animals reminded French explorers of their pets back home. The explorers named them <i>petits chiens</i>, or "little dogs."</p>
+<p>Prairie dogs live in large colonies. They watch out for one another by posting sentries. These are prairie dogs that sit upright atop a mound of earth to spot predators. From this little hill the sentry can spot <b>approaching</b> predators before they get too close. The sentries feel <b>uneasy</b> if they cannot see all around them. That's why prairie dogs keep the grass near their homes clipped short.</p>
+<p>If a sentry spots an <b>intruder</b>, it warns the community with a special warning bark. All prairie dogs in the open <b>scurry</b> underground to safety. Sometimes a predator will follow prairie dogs underground. But the prairie dogs have a solution. They <b>respond</b> by quickly plugging up their tunnels with dirt. While the predator is digging itself out, the prairie dogs have a chance to escape.</p>
+<p>When danger has passed, prairie dogs give an "all clear" signal. Scientists who <b>observe</b> prairie dogs have named this the "jump-yip" sign. This behavior can be <b>entertaining</b> to watch. Yipping excitedly, the prairie dog flips its front legs into the air and jumps right off its hind legs. It looks like a sports fan doing "the wave" in a stadium.</p>
+<p>Prairie dog communities are organized into groups. The smallest groups are families. Larger groups are called <i>wards</i>. Even larger ones are called <i>towns</i> or <i>colonies</i>. In the past, some prairie dog towns were huge. A single town in Texas <b>exceeded</b> twenty thousand square miles!</p>
+<p>Today, numbers of prairie dogs are dropping. Some species are now protected by law. Prairie dogs are a "keystone" species. This means that their survival <b>affects</b> many other animals and plants. One prairie dog predator is the black-footed ferret. It is a cousin of the weasel. This rare animal came close to dying out; wildlife workers are struggling to save it. Predators such as coyotes, rattlesnakes, and eagles also depend on prairie dogs as part of their diet. Burrowing owls, newts, and many other creatures find shelter in prairie dog tunnels. Prairie dogs' grass-clipping behavior <b>benefits</b> grazing animals such as cattle, antelopes, and American bison. When prairie dogs clip the grass, it causes higher-quality grass to grow.</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [
+{"q": "In this passage, <b>burrows</b> means", "o": ["tunnels used as homes.", "caves used as homes.", "hollow trees used as homes.", "searches through."], "a": 0},
+{"q": "In this passage, <b>communicate</b> means", "o": ["to watch for predators.", "to change other animals' lives.", "to exchange information.", "to search for food."], "a": 2},
+{"q": "An <b>approaching</b> predator is", "o": ["a dangerous predator.", "a fierce predator.", "a predator that is coming closer.", "a predator that lives underground."], "a": 2},
+{"q": "Why do prairie dogs feel <b>uneasy</b> if they cannot see all around them?", "o": ["because they cannot find water", "because they cannot find food", "because they cannot see predators coming", "because a beautiful view comforts them"], "a": 2},
+{"q": "The <b>intruder</b> mentioned in this passage is", "o": ["an unwelcome party guest.", "a predator or person coming toward a prairie dog burrow.", "a scientist who is observing a prairie dog town.", "someone who does not have permission to be in a wildlife park."], "a": 1},
+{"q": "When an animal <b>scurries</b>, it", "o": ["makes yipping sounds.", "barks like a dog.", "digs an underground tunnel.", "moves with rapid little steps."], "a": 3},
+{"q": "In this passage, <b>respond</b> means", "o": ["start.", "answer.", "forget.", "worry."], "a": 1},
+{"q": "To <b>observe</b> prairie dogs is to", "o": ["protect them.", "feed them.", "amuse them.", "watch them."], "a": 3},
+{"q": "In this passage, <b>entertaining</b> means", "o": ["amusing.", "performing.", "educational.", "exhausting."], "a": 0},
+{"q": "This passage states that a \"single town in Texas <b>exceeded</b> twenty thousand square miles.\" How big could that town have been?", "o": ["five hundred square miles", "ten thousand square miles", "nineteen thousand square miles", "twenty-five thousand square miles"], "a": 3},
+{"q": "Read these sentences from the passage. <i>Prairie dogs are a \"keystone\" species. This means that their survival <b>affects</b> many other animals and plants.</i> This means that the prairie dogs' survival", "o": ["can create other animals and plants.", "can feed other animals and plants.", "can cause changes to other animals and plants.", "has nothing to do with other animals and plants."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Prairie dogs' grass-clipping behavior <b>benefits</b> grazing animals such as cattle, antelopes, and American bison.</i> In this sentence, what does <b>benefits</b> mean?", "o": ["receives help", "helps", "a helpful act", "to feel grateful"], "a": 1}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

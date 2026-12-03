@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Final Test 3 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Romeo and Juliet, Part 1</h2>
+<p>William Shakespeare lived in England in the 1500s and 1600s. He wrote thirty-seven plays that people still read, perform, and study. One of his most famous <b>tragedies</b> is called <i>Romeo and Juliet</i>, a story about two teenagers who fall in love. Sadly, they are “star-crossed,” or doomed from the start. Here is the beginning of the tale. To find out how it <b>concludes</b>, you will have to read the play or see it performed.</p>
+<p><i>Romeo and Juliet</i> takes place in Verona, Italy. Two families, the Montagues and the Capulets, have a bitter, ongoing quarrel between them. No one even seems to know what started the <b>dispute</b> in the first place. Their <b>feud</b> causes many problems in Verona, because the families and their friends are fighting violently. Prince Escalus, Verona’s ruler, says that if any more people are seen fighting, they will be <b>arrested</b> and killed.</p>
+<p>Young Romeo, a Montague, is feeling <b>forlorn</b>. He is in love with a woman named Rosaline who won’t marry him. As he tells his friend Benvolio how sad he is, the two happen to meet a Capulet servant in the street. The man is carrying the guest list for a costume party at the Capulet house that evening. The servant is ordered to invite everyone on the list, though, unfortunately, he cannot read. He <b>implores</b> Romeo to help him. Romeo reads the list aloud and discovers that Rosaline is invited, so Benvolio <b>persuades</b> Romeo to go to the party in disguise. “You should <b>attend</b> the party,” says Benvolio. “You’ll be able to <b>contrast</b> Rosaline with the other guests at the party. Then you’ll see that she isn’t so wonderful, after all.” Romeo disagrees—he thinks Rosaline is exquisite—but he decides to go anyway.</p>
+<p>Romeo arrives at the party with a mask covering his face. Standing on the <b>fringe</b> of the guests, he spies a beautiful girl. She is Juliet, the daughter of old Capulet, the host of the party. Romeo finds Juliet’s grace and beauty so <b>astounding</b> that he falls in love with her at first sight. He instantly forgets about Rosaline.</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [
+{"q": "Read these words from the passage. <i>One of his most famous <b>tragedies</b> is called Romeo and Juliet . . .</i> In this passage, <b>tragedies</b> means", "o": ["earthquakes.", "hurricanes.", "humorous plays.", "plays that end sadly."], "a": 3},
+{"q": "Read this sentence from the passage. <i>To find out how it <b>concludes</b>, you will have to read the play or see it performed.</i> In this passage, <b>concludes</b> means", "o": ["develops.", "ends.", "works.", "begins."], "a": 1},
+{"q": "Read this sentence from the passage. <i>No one even seems to know what started the <b>dispute</b> in the first place.</i> A <b>dispute</b> is", "o": ["an argument.", "a family.", "a friendship.", "an idea."], "a": 0},
+{"q": "Read these words from the passage. <i>Their <b>feud</b> causes many problems in Verona . . .</i> The <b>feud</b> between the Montagues and Capulets is", "o": ["a fence.", "a contrast.", "a long, bitter quarrel.", "a friendly competition."], "a": 2},
+{"q": "Read these words from the passage. <i>. . . if any more people are seen fighting, they will be <b>arrested</b> . . .</i> In this sentence, <b>arrested</b> means", "o": ["forced to leave a place.", "told to stop.", "separated from each other.", "seized and charged with a crime."], "a": 3},
+{"q": "Read this sentence from the passage. <i>Young Romeo, a Montague, is feeling <b>forlorn</b>.</i> This sentence means that Romeo feels", "o": ["worried about being in love.", "angry with someone.", "sad and lonely.", "excited about meeting someone."], "a": 2},
+{"q": "Read this sentence from the passage. <i>He <b>implores</b> Romeo to help him.</i> In this sentence, <b>implores</b> means", "o": ["begs.", "hires.", "commands.", "directs."], "a": 0},
+{"q": "Read these words from the passage. <i>. . . Benvolio <b>persuades</b> Romeo to go to the party . . .</i> What does Benvolio do?", "o": ["He implores Romeo to go.", "He commands Romeo to go.", "He convinces Romeo to go.", "He suggests that Romeo stay away from the party."], "a": 2},
+{"q": "Read this sentence from the passage. <i>“You should <b>attend</b> the party,” says Benvolio.</i> To <b>attend</b> a party is to", "o": ["feel excited about it.", "invite guests to it.", "sneak in without an invitation.", "go to it."], "a": 3},
+{"q": "Read this sentence from the passage. <i>“You’ll be able to <b>contrast</b> Rosaline with the other guests at the party.”</i> Benvolio means that Romeo will be able to", "o": ["find guests who are exactly like Rosaline.", "find guests who are friends with Rosaline.", "find differences between Rosaline and the other guests.", "find similarities between Rosaline and the other guests."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Standing on the <b>fringe</b> of the guests, he spies a beautiful girl.</i> This sentence means that Romeo is standing", "o": ["in the middle of the group.", "at the edge of the group.", "right next to Juliet.", "far away from everyone else."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Romeo finds Juliet’s grace and beauty so <b>astounding</b> that he falls in love with her at first sight.</i> Which word could you substitute for <b>astounding</b> in this sentence?", "o": ["humorous", "amazing", "appalling", "dainty"], "a": 1}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

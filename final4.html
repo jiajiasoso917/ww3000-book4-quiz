@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Final Test 4 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Romeo and Juliet, Part 2</h2>
+<p>Unfortunately, Juliet’s cousin Tybalt is also at the Capulet party. Tybalt <b>detests</b> all Montagues and he <b>recognizes</b> Romeo right away. Tybalt is <b>outraged</b> that a Montague would attend a Capulet party. Meanwhile, Romeo manages to <b>approach</b> Juliet. He tells the girl how he <b>cherishes</b> her. To his delight, Romeo discovers that Juliet loves him, too. Soon Romeo finds out that Juliet is a Capulet, and she finds out that he is a Montague. This news <b>appalls</b> both of them. Each feels that it is a great <b>misfortune</b> to be in love with an enemy.</p>
+<p>Later, Romeo climbs the wall around Juliet’s garden. Juliet comes out onto her balcony and, thinking that she is alone, <b>utters</b> her private thoughts out loud. She wishes Romeo would forget about the feud between their families and marry her. At this, Romeo appears and proposes. The two <b>embrace</b> again and again. They make plans to <b>communicate</b> through Juliet’s nurse, her caretaker and friend. The nurse will meet Romeo the next morning, and Romeo will set a time and place for the marriage.</p>
+<p>Romeo and Juliet’s secret marriage plans work out fine. Romeo’s old teacher, Friar Laurence, marries them. The newlyweds are filled with <b>bliss</b>. Unfortunately, the tragic <b>portion</b> of the story is just beginning.</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [
+{"q": "Tybalt <b>detests</b> all Montagues. This means that he", "o": ["is their cousin.", "doesn’t know any of them.", "hates them.", "is afraid of them."], "a": 2},
+{"q": "Tybalt <b>recognizes</b> Romeo. This means that he", "o": ["slays Romeo.", "remembers who Romeo is.", "welcomes Romeo to the party.", "argues with Romeo."], "a": 1},
+{"q": "Tybalt was <b>outraged</b> that Romeo was at the party. This means that Tybalt was", "o": ["honored.", "very excited.", "surprised.", "very angry."], "a": 3},
+{"q": "Romeo manages to <b>approach</b> Juliet. What does <b>approach</b> mean in this sentence?", "o": ["get closer to", "promise to love", "detest", "propose"], "a": 0},
+{"q": "Romeo <b>cherishes</b> Juliet. This means that he", "o": ["knows she is a Capulet.", "loves her very much.", "asks her to marry him.", "wants to work as her servant."], "a": 1},
+{"q": "Juliet is <b>appalled</b> to learn that Romeo is a Montague. Which word means about the same as <b>appalled</b>?", "o": ["shocked", "humiliated", "blissful", "content"], "a": 0},
+{"q": "Which means about the same as <b>misfortune</b>?", "o": ["merit", "inconvenience", "bad luck", "joke"], "a": 2},
+{"q": "Juliet <b>utters</b> her private thoughts. This means that she", "o": ["dreams them.", "speaks them.", "thinks them.", "worries about them."], "a": 1},
+{"q": "Romeo and Juliet <b>embrace</b> again and again. This means that they", "o": ["promise to love each other.", "hug each other.", "call each other sweet names.", "announce their happiness."], "a": 1},
+{"q": "Juliet’s nurse will <b>communicate</b> with Romeo. This means the nurse and Romeo will", "o": ["escape together.", "get married.", "argue with each other.", "exchange information."], "a": 3},
+{"q": "<b>Bliss</b> is great", "o": ["sorrow.", "outrage.", "curiosity.", "happiness."], "a": 3},
+{"q": "A <b>portion</b> of a story is", "o": ["the beginning.", "one part of it.", "one of the characters.", "the ending."], "a": 1}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

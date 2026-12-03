@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Final Test 2 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Old Sayings and Expressions, Part 2</h2>
+<p>Many old sayings and expressions mention bread, butter, or meat. <i>To butter someone up</i> is to flatter that person in order to get your way. <i>This is my bread and butter</i> means "This is my <b>livelihood</b>." <i>Getting to the meat of a problem or issue</i> means figuring out what its <b>essential</b> parts are. Maybe this expression was inspired by soups and stews. Meat is often the most important ingredient of these dishes.</p>
+<p>It is not surprising that there are many expressions about desserts. After all, many people love sweets. <i>To eat humble pie</i> is to become <b>humble</b> and apologize. Have you ever heard someone say, "<i>You can't have your cake and eat it, too</i>"? This saying means that you must choose one thing or the other; you can't have both. Someone <i>as sweet as pie</i> is, of course, very <b>amiable</b>. <i>A syrupy story</i> is one that is extremely <b>sentimental</b>.</p>
+<p>There are many other kitchen-related sayings and expressions. Think about the saying, "<i>Oil and water don't mix.</i>" It means that people with very different ideas usually don't <b>blend</b>, or get along. Why might someone say, "<i>When people hear the news, the fat will be in the fire</i>"? This expression means that the news will <b>outrage</b> people. Sometimes, a person escapes one <b>tragic</b> situation only to face an even worse one. You can sum up such bad luck with this saying: "<i>Out of the frying pan and into the fire!</i>"</p>
+<p>Like food, weather is often on people's minds. English is full of weather-related sayings. You can argue with a <b>pessimist</b> by saying, "<i>Every cloud has a silver lining.</i>" In other words, even a tragedy brings some positive results. Suppose someone is <b>boasting</b> too much. You can <i>take the wind out of his sails</i>, or show that his bragging has no <b>merit</b>.</p>
+<p>Sayings and expressions don't mean exactly what they say. That's what makes them colorful and interesting. It can also be interesting to find new ways to <b>utilize</b> old sayings or to make up some new sayings and expressions of your own!</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [
+{"q": "In this passage, <b>livelihood</b> means", "o": ["flattery.", "how someone makes a living.", "important parts.", "favorite recipes."], "a": 1},
+{"q": "A problem's <b>essential</b> parts are", "o": ["solutions to that problem.", "its most important parts.", "all of its parts.", "the parts that no one can solve."], "a": 1},
+{"q": "In this passage, <b>humble</b> means", "o": ["gentle.", "bitter.", "sweet.", "modest."], "a": 3},
+{"q": "An <b>amiable</b> person is very", "o": ["likable.", "sentimental.", "syrupy.", "talkative."], "a": 0},
+{"q": "A <b>sentimental</b> love story is", "o": ["too sweet.", "very funny.", "complicated.", "unusual."], "a": 0},
+{"q": "Which word means about the same as <b>blend</b>?", "o": ["oil", "water", "different", "mix"], "a": 3},
+{"q": "To <b>outrage</b> people is to", "o": ["jeer at them.", "ignore them.", "make them angry.", "entertain them."], "a": 2},
+{"q": "A <b>tragic</b> situation causes", "o": ["fires.", "suffering.", "earthquakes.", "arguments."], "a": 1},
+{"q": "A <b>pessimist</b> usually", "o": ["dislikes people who brag.", "expects the worst.", "talks on and on in a boring manner.", "jeers at others."], "a": 1},
+{"q": "To <b>boast</b> is to", "o": ["sail.", "expect the worst.", "brag.", "praise others."], "a": 2},
+{"q": "Something with <b>merit</b> has", "o": ["worth.", "holes.", "many parts.", "an engine."], "a": 0},
+{"q": "Which of the following means about the same as <b>utilize</b>?", "o": ["excite", "begin", "use", "destroy"], "a": 2}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

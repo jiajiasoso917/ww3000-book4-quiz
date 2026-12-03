@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Final Test 1 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Old Sayings and Expressions, Part 1</h2>
+<p>English and other languages are filled with old sayings, expressions, and odd ways of putting words together. The meanings of some sayings are easy to figure out. For example: <i>It is better to be safe than sorry.</i> This means that people should be cautious when making decisions to <b>ensure</b> they are not too risky. If people are not careful, they may regret it later.</p>
+<p>The meanings of other sayings are less <b>apparent</b>. For example: <i>It's a small world.</i> We all know that the world is <b>vast</b>, so why would we call it small? In fact, people use this saying to <b>remark</b> on amazing coincidences. For instance, let's say that your cousin Monique gets <b>engaged</b> to be married. Then you discover that Monique's husband-to-be is your best friend's Uncle Jay. You say, "Wow, it's a small world!" The world can seem small when it turns out that two or more people are more closely connected than they thought they were.</p>
+<p>Many old sayings and expressions have to do with food. <i>Don't bite off more than you can chew</i>, for example. This means that you shouldn't promise to do more than you are <b>capable of</b> doing. Then there's the saying, <i>Don't cry over spilled milk.</i> This means that you can't <b>alter</b> an event after it has already happened, so there is no use getting upset over some <b>misfortune</b> that you cannot change.</p>
+<p>For some reason, eggs are a popular topic in old sayings and expressions. <i>He's a good egg</i> means, "He's a good, reliable person." <i>Don't put all your eggs in one basket</i> means, "Don't <b>depend</b> on just one person or solution to all your problems." You might have heard someone say, "There I sat with egg on my face!" after telling an embarrassing story. To have egg on one's face means someone feels <b>humiliated</b>.</p>
+<p>Imagine trying to tread on eggs without breaking their <b>fragile</b> shells. This will help you understand another egg-related expression. Someone might say, "Around Aunt Roberta, I'm always walking on eggshells. The slightest little thing could make her <b>furious</b>!" As you might have guessed, walking on eggshells means "being very careful not to upset someone."</p></div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [
+{"q": "Read these words from the passage. <i>...people should be cautious when making decisions to <b>ensure</b> they are not too risky.</i> To <b>ensure</b> that a decision is not too risky means to", "o": ["hope that the decision is not risky.", "worry about how careless the decision is.", "make sure that the decision is a safe choice.", "apologize for making a risky decision."], "a": 2},
+{"q": "Read this sentence from the passage. <i>The meanings of other sayings are less <b>apparent</b>.</i> In this sentence, <b>apparent</b> means", "o": ["interesting.", "amusing.", "clear.", "complicated."], "a": 2},
+{"q": "Read this sentence from the passage. <i>We all know that the world is <b>vast</b>, so why would we call it small?</i> This sentence means that the world is very", "o": ["large.", "beautiful.", "unpredictable.", "fascinating."], "a": 0},
+{"q": "Read this sentence from the passage. <i>In fact, people use this saying to <b>remark</b> on amazing coincidences.</i> In this sentence, \"<b>remark</b> on\" means", "o": ["comment on.", "brag about.", "complain about.", "ask about."], "a": 0},
+{"q": "Read these words from the passage. <i>... let's say that your cousin Monique gets <b>engaged</b> to be married.</i> Someone who is <b>engaged</b> to be married", "o": ["is newly married.", "is looking for someone to marry.", "has promised to marry someone.", "has relatives who are married."], "a": 2},
+{"q": "Read this sentence from the passage. <i>This means that you shouldn't promise to do more than you are <b>capable of</b> doing.</i> To be <b>capable of</b> doing something is to", "o": ["ask someone to do it.", "attempt to do it.", "hope to do it soon.", "be ready and able to do it."], "a": 3},
+{"q": "Read these words from the passage. <i>This means that you can't <b>alter</b> an event after it has already happened...</i> In this sentence, <b>alter</b> means", "o": ["create.", "change.", "plan.", "attend."], "a": 1},
+{"q": "Read these words from the passage. <i>... there is no use getting upset over some <b>misfortune</b> that you cannot change.</i> In this sentence, <b>misfortune</b> means", "o": ["an unlucky event.", "a celebration.", "an event that will happen in the future.", "an event that was expected."], "a": 0},
+{"q": "Read these words from the passage. <i>Don't <b>depend</b> on just one person...</i> To <b>depend</b> on a person is to", "o": ["love him or her.", "work for him or her.", "count on him or her.", "help him or her."], "a": 2},
+{"q": "Read these words from the passage. <i>... someone feels <b>humiliated</b>.</i> In this sentence, <b>humiliated</b> means very", "o": ["embarrassed.", "sad.", "angry.", "messy."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Imagine trying to tread on eggs without breaking their <b>fragile</b> shells.</i> Something that is <b>fragile</b> is very", "o": ["tasty.", "pale.", "breakable.", "smooth."], "a": 2},
+{"q": "Read this sentence from the passage. <i>The slightest little thing could make her <b>furious</b>!</i> What does <b>furious</b> mean in this sentence?", "o": ["very late", "somewhat dangerous", "very sad", "very angry"], "a": 3}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
