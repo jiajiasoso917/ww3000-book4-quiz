@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 11 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD = "m2teacher"; // teacher page password, change this
+
+const QUESTIONS = [
+{q:"An annual holiday comes",o:["twice a year.","once a month.","on a weekend.","once a year."],a:3},
+{q:"To blend butter, eggs, and sugar is to",o:["bake them.","mix them together.","measure them.","keep them refrigerated."],a:1},
+{q:"When two singers' voices blend well, they",o:["sound exactly the same.","sing low notes well.","sing high notes well.","go together well."],a:3},
+{q:"To bore a hole is to",o:["dig one with a shovel.","fill it in.","make one by drilling.","make one by sawing."],a:2},
+{q:"To bore someone is to",o:["hire that person to do a job.","tell that person a story.","help that person.","tire that person by being dull."],a:3},
+{q:"A considerable amount of money is",o:["not enough.","the amount someone has saved.","a large amount.","just enough."],a:2},
+{q:"Crude oil",o:["powers cars.","has not been refined.","is a salad dressing ingredient.","powers airplanes."],a:1},
+{q:"A crude drawing is",o:["colorful.","carefully made.","a charcoal drawing.","roughly made."],a:3},
+{q:"A price increase is the OPPOSITE of",o:["a price drop.","a moderate price.","a fair price.","a ridiculous price."],a:0},
+{q:"A peach tree's yield is",o:["the farmer who planted it.","the amount of fruit it produces.","its height.","its flowers."],a:1},
+{q:"To vary the way you dress is to",o:["plan what you will wear.","take good care of your clothes.","wear different outfits.","dress sloppily."],a:2},
+{q:"A visual clue can be",o:["heard.","seen.","smelled.","tasted."],a:1},
+{q:"A vision of the future is",o:["a great grandchild.","how someone imagines the future.","a time machine.","someone who predicts the future."],a:1},
+{q:"When I was sick, my appetite evaporated. In this sentence, evaporated means",o:["grew stronger.","was hard to satisfy.","grew simpler.","disappeared."],a:3},
+{q:"Which provides nourishment for honeybees?",o:["rain","smoke","stingers","honey"],a:3},
+{q:"How often will a high school print its annual?",o:["once a month","every six months","once a year","every two years"],a:2},
+{q:"What happens to water when it evaporates?",o:["It freezes.","It melts.","It turns to vapor.","It turns to mud."],a:2},
+{q:"Maria and her mother planted annuals in their garden. How long will those plants live?",o:["one year","six months","three months","many years"],a:0},
+{q:"Which of these people is most likely a bore?",o:["Erik, who has an interesting family","Fiona, who tells funny jokes","Geeta, who tells dull stories","Harold, who is a fascinating speaker"],a:2},
+{q:"Which of these yields milk?",o:["a drinking glass","a baby","butter","a cow"],a:3},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. yield",o:["wave","surrender","aid","greet"],a:1},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. boring",o:["relaxing","comforting","dull","exhausting"],a:2},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. nourish",o:["desire","feed","resent","groom"],a:1},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. vision",o:["eyesight","hearing","smell","taste"],a:0},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. foliage",o:["roots","leaves","limbs","branches"],a:1},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. gash",o:["scrape","burn","cut","fracture"],a:2},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. hue",o:["color","texture","pattern","scent"],a:0},
+{q:"For items 21-28, find the word that means about the SAME as the bold word. blend",o:["substance","paste","liquid","mixture"],a:3},
+{q:"For items 29-33, find the word that means the OPPOSITE of the bold word. boredom",o:["sorrow","relaxation","exhaustion","interest"],a:3},
+{q:"For items 29-33, find the word that means the OPPOSITE of the bold word. artificial",o:["intelligent","natural","gentle","generous"],a:1},
+{q:"For items 29-33, find the word that means the OPPOSITE of the bold word. crude",o:["cautious","hard-working","rude","well-mannered"],a:3},
+{q:"For items 29-33, find the word that means the OPPOSITE of the bold word. increase",o:["alter","stretch","widen","reduce"],a:3},
+{q:"For items 29-33, find the word that means the OPPOSITE of the bold word. variation",o:["similarity","expansion","increase","reduction"],a:0}
+];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+
+function startQuiz(){
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  const box=document.getElementById('questions'); box.innerHTML='';
+  order.forEach((item,n)=>{
+    const d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+    item.opts.forEach((opt,oi)=>{
+      const lab=document.createElement('label');
+      lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+      d.appendChild(lab);
+    });
+    box.appendChild(d);
+  });
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function submitQuiz(){
+  let correct=0; const review=[];
+  order.forEach((item,n)=>{
+    const sel=document.querySelector('input[name="q'+n+'"]:checked');
+    const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+    const isRight = chosen && chosen.oi===item.q.a;
+    if(isRight) correct++;
+    review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+  });
+  attempts++;
+  const name=document.getElementById('studentName').value.trim();
+  const cls=document.getElementById('studentClass').value.trim();
+  lastResult={name, class:cls, lesson:'L11', score:correct, total:QUESTIONS.length, correct, attempts};
+  document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+  document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+  const rev=document.getElementById('review'); rev.innerHTML='';
+  review.forEach(r=>{
+    const d=document.createElement('div'); d.className='review';
+    d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
+      +'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
+      +'<p>Correct answer: '+r.correctOpt+'</p>';
+    rev.appendChild(d);
+  });
+  const ra=document.getElementById('retryArea');
+  if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+  else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  window.scrollTo(0,0);
+  saveScore(lastResult);
+}
+
+function copyScore(){
+  if(!lastResult) return;
+  const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 11: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+
+async function saveScore(r){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  try{
+    await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+  }catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
