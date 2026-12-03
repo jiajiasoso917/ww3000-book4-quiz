@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 4 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [
+{"q": "A ban on smoking is", "o": ["an illness that some smokers get.", "a place where smoking is permitted.", "a law or rule that forbids smoking.", "a pack of cigarettes."], "a": 2},
+{"q": "To concentrate on a math problem is to", "o": ["solve it.", "focus on it.", "ask a question about it.", "discuss it."], "a": 1},
+{"q": "Concentrated apple juice", "o": ["is stronger than regular apple juice.", "has chunks of apple in it.", "tastes better than regular apple juice.", "has gone bad."], "a": 0},
+{"q": "To consider a problem is to", "o": ["solve it.", "cause it.", "think about it.", "forget about it."], "a": 2},
+{"q": "To consider yourself ready for middle school is to", "o": ["believe you are ready.", "worry that you are not ready.", "hope you will be ready.", "get yourself ready."], "a": 0},
+{"q": "To contrast two movies is to", "o": ["show how they are different.", "show how they are similar.", "try to choose which one to see.", "have difficulty choosing one or the other."], "a": 0},
+{"q": "The kitten pounced on a ball of yarn. The kitten", "o": ["glimpsed the ball of yarn.", "jumped on and seized the ball of yarn.", "unraveled the ball of yarn.", "got tangled in the ball of yarn."], "a": 1},
+{"q": "Aliyah's e-mail message prompted me to call her. What did the e-mail message do?", "o": ["It caused me to call.", "It worried me.", "It puzzled me.", "It came right after I called Aliyah."], "a": 0},
+{"q": "Lack of sleep is the apparent reason for Steve's bad mood. Lack of sleep", "o": ["is one of the reasons.", "is not the reason.", "is probably not the reason.", "appears to be the reason."], "a": 3},
+{"q": "Ants have concentrated around your spilled ice cream. They have", "o": ["come together around the ice cream.", "spread out all over.", "wandered away from the ice cream.", "eaten all the ice cream."], "a": 0},
+{"q": "Your friend says, \"You broke my concentration!\" What does he mean?", "o": ["You wasted your time.", "You kept him from paying attention.", "You helped him with a chore.", "You injured him."], "a": 1},
+{"q": "There is an article concerning Rosa Parks in the school newspaper. The article", "o": ["is written by Rosa Parks.", "is about Rosa Parks.", "tells about Rosa Parks' worries.", "tells about Rosa Parks' family."], "a": 1},
+{"q": "Ms. Butterfield owns a frozen foods concern. This means that she", "o": ["cooks with frozen foods.", "has a frozen foods company.", "bought some frozen foods.", "wrote a frozen foods cookbook."], "a": 1},
+{"q": "Education is an important concern. In this sentence, concern means", "o": ["a goal.", "a problem.", "an issue that involves many people.", "an issue that people often ignore."], "a": 2},
+{"q": "If your father says, \"Please consider your little brother's feelings,\" what does he mean?", "o": ["Take your brother's feelings into account.", "Tell someone about your brother's feelings.", "Don't worry about your brother's feelings.", "Talk with your brother about his feelings."], "a": 0},
+{"q": "Yusef's plans for the weekend contrast with Margot's plans. What does this tell you about their plans?", "o": ["They are different.", "They are the same.", "They are almost the same.", "They are exciting."], "a": 0},
+{"q": "My new school is a contrast to my old one. This means that my new school is", "o": ["better than my old one.", "worse than my old one.", "different from my old one.", "far away from my old one."], "a": 2},
+{"q": "A widespread problem is one that", "o": ["two people share.", "no one can solve.", "has been solved.", "many people share."], "a": 3},
+{"q": "Which is most likely to menace a driver?", "o": ["a traffic signal", "a stop sign", "an icy road", "a speed limit"], "a": 2},
+{"q": "Grandpa welcomed Shelby with widespread arms. How was Grandpa holding his arms?", "o": ["stretched wide open", "above his head", "folded across his chest", "against his sides"], "a": 0},
+{"q": "Which has talons?", "o": ["a cow", "a horse", "an eagle", "an elephant"], "a": 2},
+{"q": "Which is an addition symbol?", "o": ["adding", "+", "subtraction", "Two plus three equals five."], "a": 1},
+{"q": "Which of the following is most recent?", "o": ["yesterday", "last week", "last month", "last year"], "a": 0},
+{"q": "For items 24-27, find the word that means about the SAME as the bold word. apparent", "o": ["clear", "fascinating", "boring", "complicated"], "a": 0},
+{"q": "For items 24-27, find the word that means about the SAME as the bold word. concerned", "o": ["angry", "content", "confused", "worried"], "a": 3},
+{"q": "For items 24-27, find the word that means about the SAME as the bold word. trophy", "o": ["contest", "prize", "winner", "loser"], "a": 1},
+{"q": "For items 24-27, find the word that means about the SAME as the bold word. menace", "o": ["safety", "danger", "volunteer", "neighbor"], "a": 1},
+{"q": "For items 28-30, find the word that means the OPPOSITE of the bold word. ban", "o": ["allow", "teach", "nourish", "shelter"], "a": 0},
+{"q": "For items 28-30, find the word that means the OPPOSITE of the bold word. fragile", "o": ["warm", "smooth", "strong", "cozy"], "a": 2},
+{"q": "For items 28-30, find the word that means the OPPOSITE of the bold word. prompt", "o": ["mischievous", "lazy", "stubborn", "late"], "a": 3}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
