@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 4 - Lesson 3 Test</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.5;color:#111}
+h1{font-size:22px} h2{font-size:18px}
+button{padding:10px 18px;font-size:16px;cursor:pointer;border-radius:8px;border:1px solid #14532D;background:#14532D;color:#fff}
+button.secondary{background:#fff;color:#14532D}
+input{padding:8px;font-size:16px;width:100%;box-sizing:border-box;margin:6px 0 12px}
+.q{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+label{display:block;padding:6px 0;cursor:pointer}
+.correct{color:#14532D;font-weight:700} .wrong{color:#b91c1c;font-weight:700}
+.review{border-top:1px solid #ddd;padding:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>WW3000 Book 4 — Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+<div id="start">
+<label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+<label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+<p>Lesson: L3 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+<button onclick="startQuiz()">Start 开始做题</button>
+</div>
+<div id="quiz" class="hidden">
+<div id="questions"></div>
+<button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+<div id="result" class="hidden">
+<h2 id="scoreLine"></h2>
+<p id="copyLine"></p>
+<button onclick="copyScore()">Copy score 复制成绩</button>
+<span id="retryArea"></span>
+<h2>Answer review 答案回顾</h2>
+<div id="review"></div>
+</div>
+<script>
+// ---- Supabase (optional): fill these in when the teacher project is ready.
+// Leave blank and the quiz still works; the student copies the score to send it.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const TEACHER_PASSWORD="teacher123";
+const QUESTIONS = [
+{q:"To approach New York City is to",o:["live there.","work there.","go closer to New York City.","completely surround New York City."],a:2},
+{q:"To feel drowsy is to feel",o:["hungry.","sleepy.","thirsty.","bored."],a:1},
+{q:"Someone who is famished is",o:["very tired.","very intelligent.","very hungry.","very sad."],a:2},
+{q:"Which word means about the same as forecast?",o:["predict","wonder","question","command"],a:0},
+{q:"Which of these describes an approach?",o:["a driveway leading up to a house","a large house in the middle of a lawn","a small playground","a fenced yard"],a:0},
+{q:"When birds migrate, they",o:["lay eggs.","fish in marshy areas.","fly from one region to another.","choose mates and build their nests."],a:2},
+{q:"To nestle in an armchair is to",o:["sit up straight.","curl up comfortably.","read an interesting book.","share the chair with another person."],a:1},
+{q:"Which means the OPPOSITE of cease?",o:["begin","stay","try","help"],a:0},
+{q:"Severe weather is",o:["sunny and breezy.","cool and cloudy.","difficult to deal with.","suitable for a picnic."],a:2},
+{q:"To venture outside is to",o:["dare to go outside.","play happily in an outdoor spot.","be afraid of going outside.","have a picnic outside."],a:0},
+{q:"To burrow through a stack of magazines is to",o:["place the magazines in a neat pile.","sort the magazines into groups.","search through the magazines.","flip lazily through the pages."],a:2},
+{q:"The store manager plans to reduce his staff. He plans to",o:["train his workers.","treat his workers fairly.","have fewer workers on his staff.","be more strict with his workers."],a:2},
+{q:"To observe the speed limit is to",o:["know how fast the speed limit is.","notice a speed limit sign.","obey the speed limit.","argue that the speed limit should be faster."],a:2},
+{q:"To observe Thanksgiving Day is to",o:["celebrate it.","learn its history.","remind others that it is coming soon.","go to work or school on Thanksgiving Day."],a:0},
+{q:"The approach of spring is",o:["the middle of spring.","the way people feel during springtime.","when spring is coming.","the way animals behave during springtime."],a:2},
+{q:"A destructive storm is",o:["a rainstorm.","a snowstorm.","one that causes damage.","one that is unexpected."],a:2},
+{q:"What is a price reduction?",o:["a lower price","a higher price","a way of keeping track of prices","a way of figuring out how much items should cost"],a:0},
+{q:"To observe a wild animal is to",o:["keep a safe distance from it.","watch it.","protect it.","hunt for it."],a:1},
+{q:"A migratory animal is one that",o:["mates for life.","eats only vegetables.","lays eggs.","moves from one place to another."],a:3},
+{q:"Migration is the act of",o:["leaving primary school to go to middle school.","suffering from a headache.","moving from one region or country to another.","graduating from high school."],a:2},
+{q:"\"We'll be late for school,\" Pia observed. In this sentence, observed means",o:["complained.","remarked.","predicted.","shouted."],a:1},
+{q:"Which phrase describes destruction?",o:["a flood","homes ruined by flood waters","a sudden, heavy rainstorm","workers rescuing flood victims"],a:1},
+{q:"A business venture always involves",o:["a large number of people.","great success.","a new store or restaurant.","a risk."],a:3},
+{q:"Which phrase describes party preparations?",o:["making sandwiches for a party","dancing at a party","playing music at a party","laughing and talking at a party"],a:0},
+{q:"A weather forecast is",o:["an area's climate.","a TV weather person.","a weather prediction.","a bad storm."],a:2},
+{q:"Which of these is most likely to live in a burrow?",o:["a horse","an elephant","a rabbit","a fourth-grade student"],a:2},
+{q:"Which word is closest in meaning to severe?",o:["sorrowful","harsh","unusual","eerie"],a:1},
+{q:"When a groundhog hibernates, it",o:["sheds its winter coat.","spends the winter resting.","spends the summer storing body fat.","defends its cubs."],a:1},
+{q:"Where might a town be nestled?",o:["in a hidden valley","on top of a hill","on an open plain","on a wide, flat desert landscape"],a:0},
+{q:"Which of these burrows into the earth?",o:["a rock","a mole","a leaf","a lake"],a:1},
+{q:"To prepare for a party is to",o:["enjoy it very much.","get ready for it.","tell others how much fun it was.","ask permission to have a party."],a:1}
+];
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+let order=[], attempts=0, lastResult=null;
+function startQuiz(){
+const name=document.getElementById('studentName').value.trim();
+const cls=document.getElementById('studentClass').value.trim();
+if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
+// Fisher-Yates shuffle of questions and of options, fresh on every start/retry
+order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+const box=document.getElementById('questions'); box.innerHTML='';
+order.forEach((item,n)=>{
+const d=document.createElement('div'); d.className='q';
+d.innerHTML='<p>'+(n+1)+'. '+item.q.q+'</p>';
+item.opts.forEach((opt,oi)=>{
+const lab=document.createElement('label');
+lab.innerHTML='<input type="radio" name="q'+n+'" value="'+oi+'"> '+String.fromCharCode(65+oi)+'. '+opt.t;
+d.appendChild(lab);
+});
+box.appendChild(d);
+});
+document.getElementById('start').classList.add('hidden');
+document.getElementById('result').classList.add('hidden');
+document.getElementById('quiz').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+function submitQuiz(){
+let correct=0; const review=[];
+order.forEach((item,n)=>{
+const sel=document.querySelector('input[name="q'+n+'"]:checked');
+const chosen = sel ? item.opts[parseInt(sel.value)] : null;
+const isRight = chosen && chosen.oi===item.q.a;
+if(isRight) correct++;
+review.push({n:n+1, q:item.q.q, opts:item.opts, chosen, correctOpt:item.q.o[item.q.a], isRight});
+});
+attempts++;
+const name=document.getElementById('studentName').value.trim();
+const cls=document.getElementById('studentClass').value.trim();
+lastResult={name, class:cls, lesson:'L3', score:correct, total:QUESTIONS.length, correct, attempts};
+document.getElementById('scoreLine').textContent = name+' — Score: '+correct+' / '+QUESTIONS.length;
+document.getElementById('copyLine').textContent = 'Score: '+correct+'/'+QUESTIONS.length+', correct: '+correct+'. Copy it and send it to your teacher.';
+const rev=document.getElementById('review'); rev.innerHTML='';
+review.forEach(r=>{
+const d=document.createElement('div'); d.className='review';
+d.innerHTML='<p>'+r.n+'. '+r.q+' — '+(r.isRight?'<span class="correct">✓ Correct</span>':'<span class="wrong">✗ Wrong</span>')+'</p>'
++'<p>Your answer: '+(r.chosen?r.chosen.t:'Not answered')+'</p>'
++'<p>Correct answer: '+r.correctOpt+'</p>';
+rev.appendChild(d);
+});
+const ra=document.getElementById('retryArea');
+if(attempts<2){ ra.innerHTML='<button class="secondary" onclick="startQuiz()">Retry once 再做一次</button>'; }
+else { ra.innerHTML='<span>You have already retried once. 你已经重做过一次了。</span>'; }
+document.getElementById('quiz').classList.add('hidden');
+document.getElementById('result').classList.remove('hidden');
+window.scrollTo(0,0);
+saveScore(lastResult);
+}
+function copyScore(){
+if(!lastResult) return;
+const text = lastResult.name+' '+lastResult.class+' Book 4 Lesson 3: '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
+}
+async function saveScore(r){
+if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+try{
+await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:r.lesson,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
+}catch(e){ /* keep the quiz working even if saving fails */ }
+}
+</script>
+</body>
+</html>
